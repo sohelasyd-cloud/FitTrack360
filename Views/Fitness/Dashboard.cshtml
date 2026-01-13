@@ -1,0 +1,190 @@
+@model FitnessTracker.Models.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <h2>Welcome back, @Model.UserName!</h2>
+        <p class="text-muted">Here's your fitness progress overview</p>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Total Workouts</h5>
+                <h2 class="display-4">@Model.TotalWorkouts</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Calories Burned</h5>
+                <h2 class="display-4">@Model.TotalCaloriesBurned</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-info mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Minutes Exercised</h5>
+                <h2 class="display-4">@Model.TotalMinutesExercised</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Workout Distribution</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="workoutTypeChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Calories Burned (Last 30 Days)</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="caloriesChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Recent Workouts</h5>
+            </div>
+            <div class="card-body">
+                @if (Model.RecentWorkouts.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Exercise</th>
+                                    <th>Duration</th>
+                                    <th>Calories</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var workout in Model.RecentWorkouts)
+                                {
+                                    <tr>
+                                        <td>@workout.WorkoutDate.ToShortDateString()</td>
+                                        <td>@workout.ExerciseType</td>
+                                        <td>@workout.DurationMinutes min</td>
+                                        <td>@workout.CaloriesBurned cal</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted">No workouts logged yet. <a asp-action="LogWorkout">Log your first workout!</a></p>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Active Goals</h5>
+            </div>
+            <div class="card-body">
+                @if (Model.ActiveGoals.Any())
+                {
+                    @foreach (var goal in Model.ActiveGoals)
+                    {
+                        var progress = goal.TargetValue > 0 ? (goal.CurrentValue / goal.TargetValue * 100) : 0;
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between">
+                                <strong>@goal.GoalName</strong>
+                                <span>@progress.ToString("0")%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" style="width: @progress%" aria-valuenow="@progress" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                            <small class="text-muted">Target: @goal.TargetValue by @goal.TargetDate.ToShortDateString()</small>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p class="text-muted">No active goals. <a asp-controller="Goals" asp-action="Create">Set a goal!</a></p>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Workout Type Chart
+        var workoutTypeData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.WorkoutsByType));
+        var ctx1 = document.getElementById('workoutTypeChart').getContext('2d');
+        new Chart(ctx1, {
+            type: 'doughnut',
+            data: {
+                labels: Object.keys(workoutTypeData),
+                datasets: [{
+                    data: Object.values(workoutTypeData),
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.8)',
+                        'rgba(54, 162, 235, 0.8)',
+                        'rgba(255, 206, 86, 0.8)',
+                        'rgba(75, 192, 192, 0.8)',
+                        'rgba(153, 102, 255, 0.8)',
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                    }
+                }
+            }
+        });
+
+        // Calories Chart
+        var caloriesData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.CaloriesByDate));
+        var ctx2 = document.getElementById('caloriesChart').getContext('2d');
+        new Chart(ctx2, {
+            type: 'line',
+            data: {
+                labels: Object.keys(caloriesData).map(d => new Date(d).toLocaleDateString()),
+                datasets: [{
+                    label: 'Calories Burned',
+                    data: Object.values(caloriesData),
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                    tension: 0.1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+}

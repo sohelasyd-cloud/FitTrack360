@@ -1,0 +1,73 @@
+@model IEnumerable<FitnessTracker.Models.Friendship>
+@{
+    ViewData["Title"] = "Friend Requests";
+}
+
+<div class="row">
+    <div class="col-md-12 mb-4">
+        <div class="d-flex justify-content-between align-items-center">
+            <h2>Friend Requests</h2>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back to Friends
+            </a>
+        </div>
+    </div>
+</div>
+
+@if (Model.Any())
+{
+    <div class="row">
+        @foreach (var request in Model)
+        {
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card border-primary">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-user-clock"></i> New Request
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="avatar-circle bg-info text-white me-3" style="width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px;">
+                                @request.Requester.FullName.Substring(0, 1).ToUpper()
+                            </div>
+                            <div>
+                                <h5 class="mb-0">@request.Requester.FullName</h5>
+                                <small class="text-muted">@request.Requester.Email</small>
+                            </div>
+                        </div>
+                        
+                        <p class="text-muted mb-3">
+                            <small>
+                                <i class="fas fa-clock"></i> Requested @request.RequestedAt.ToString("MMM dd, yyyy")
+                            </small>
+                        </p>
+                        
+                        <div class="d-grid gap-2">
+                            <form asp-action="AcceptRequest" asp-route-friendshipId="@request.FriendshipId" method="post" style="display:inline;">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-success w-100">
+                                    <i class="fas fa-check"></i> Accept
+                                </button>
+                            </form>
+                            <form asp-action="RejectRequest" asp-route-friendshipId="@request.FriendshipId" method="post" style="display:inline;">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-outline-danger w-100">
+                                    <i class="fas fa-times"></i> Reject
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="alert alert-info">
+        <h4>No pending friend requests</h4>
+        <p>You don't have any friend requests at the moment.</p>
+        <a asp-action="FindFriends" class="btn btn-primary">Find Friends</a>
+    </div>
+}

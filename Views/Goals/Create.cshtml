@@ -1,0 +1,88 @@
+@model FitnessTracker.Models.GoalViewModel
+@{
+    ViewData["Title"] = "Create Goal";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h3>Create New Fitness Goal</h3>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    
+                    <div class="mb-3">
+                        <label asp-for="GoalName" class="form-label"></label>
+                        <input asp-for="GoalName" class="form-control" placeholder="e.g., Lose 10 kg" />
+                        <span asp-validation-for="GoalName" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label asp-for="Description" class="form-label"></label>
+                        <textarea asp-for="Description" class="form-control" rows="3" placeholder="Describe your goal..."></textarea>
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="GoalType" class="form-label"></label>
+                            <select asp-for="GoalType" class="form-select">
+                                <option value="Weight">Weight Loss/Gain</option>
+                                <option value="Calories">Total Calories Burned</option>
+                                <option value="WorkoutFrequency">Workout Frequency</option>
+                                <option value="Distance">Distance Covered</option>
+                                <option value="Duration">Total Exercise Time</option>
+                            </select>
+                            <span asp-validation-for="GoalType" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="TargetValue" class="form-label"></label>
+                            <input asp-for="TargetValue" class="form-control" type="number" step="0.1" placeholder="e.g., 10" />
+                            <span asp-validation-for="TargetValue" class="text-danger"></span>
+                            <small class="text-muted">Enter numeric target value</small>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="StartDate" class="form-label"></label>
+                            <input asp-for="StartDate" class="form-control" type="date" />
+                            <span asp-validation-for="StartDate" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="TargetDate" class="form-label"></label>
+                            <input asp-for="TargetDate" class="form-control" type="date" />
+                            <span asp-validation-for="TargetDate" class="text-danger"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-primary">Create Goal</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-body">
+                <h5 class="card-title">Goal Types Examples:</h5>
+                <ul>
+                    <li><strong>Weight:</strong> Target weight in kg (e.g., 70)</li>
+                    <li><strong>Calories:</strong> Total calories to burn (e.g., 50000)</li>
+                    <li><strong>Workout Frequency:</strong> Number of workouts (e.g., 30)</li>
+                    <li><strong>Distance:</strong> Distance in km (e.g., 100)</li>
+                    <li><strong>Duration:</strong> Total minutes exercised (e.g., 1200)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

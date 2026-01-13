@@ -1,0 +1,96 @@
+@model FitnessTracker.Models.WorkoutViewModel
+@{
+    ViewData["Title"] = "Log Workout";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h3>Log Your Workout</h3>
+            </div>
+            <div class="card-body">
+                <form asp-action="LogWorkout" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="ExerciseType" class="form-label"></label>
+                            <select asp-for="ExerciseType" class="form-select">
+                                <option value="">Select Exercise Type</option>
+                                <option value="Running">Running</option>
+                                <option value="Cycling">Cycling</option>
+                                <option value="Swimming">Swimming</option>
+                                <option value="Weight Training">Weight Training</option>
+                                <option value="Yoga">Yoga</option>
+                                <option value="Walking">Walking</option>
+                                <option value="Cardio">Cardio</option>
+                                <option value="HIIT">HIIT</option>
+                                <option value="Sports">Sports</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <span asp-validation-for="ExerciseType" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="WorkoutDate" class="form-label"></label>
+                            <input asp-for="WorkoutDate" class="form-control" type="date" />
+                            <span asp-validation-for="WorkoutDate" class="text-danger"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="DurationMinutes" class="form-label"></label>
+                            <input asp-for="DurationMinutes" class="form-control" type="number" placeholder="Minutes" />
+                            <span asp-validation-for="DurationMinutes" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="CaloriesBurned" class="form-label"></label>
+                            <input asp-for="CaloriesBurned" class="form-control" type="number" placeholder="Calories" />
+                            <span asp-validation-for="CaloriesBurned" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="Intensity" class="form-label"></label>
+                            <select asp-for="Intensity" class="form-select">
+                                <option value="Low">Low</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="High">High</option>
+                            </select>
+                            <span asp-validation-for="Intensity" class="text-danger"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label asp-for="Notes" class="form-label"></label>
+                        <textarea asp-for="Notes" class="form-control" rows="3" placeholder="Add any notes about your workout..."></textarea>
+                        <span asp-validation-for="Notes" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a asp-action="Dashboard" class="btn btn-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-primary">Log Workout</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-body">
+                <h5 class="card-title">Quick Tips</h5>
+                <ul>
+                    <li>Be consistent with your workout logging for accurate progress tracking</li>
+                    <li>Include notes about how you felt during the workout</li>
+                    <li>Calorie estimates can be found online based on exercise type and duration</li>
+                    <li>Update your intensity level to better track your progress over time</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,60 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="hero-section text-center">
+    <div class="container">
+        <h1 class="display-3 fw-bold mb-4">Welcome to Fitness Tracker</h1>
+        <p class="lead mb-4">Track your workouts, achieve your goals, and stay motivated with friends!</p>
+        <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+            <a asp-controller="Account" asp-action="Register" class="btn btn-light btn-lg px-4 gap-3">Get Started</a>
+            <a asp-controller="Account" asp-action="Login" class="btn btn-outline-light btn-lg px-4">Login</a>
+        </div>
+    </div>
+</div>
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card feature-box">
+                <div class="card-body">
+                    <div class="feature-icon">
+                        <i class="fas fa-running"></i>
+                    </div>
+                    <h3 class="card-title">Track Workouts</h3>
+                    <p class="card-text">Log your daily exercises, track duration, calories burned, and monitor your fitness progress over time.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card feature-box">
+                <div class="card-body">
+                    <div class="feature-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3 class="card-title">Set Goals</h3>
+                    <p class="card-text">Create personalized fitness goals and track your progress with visual charts and statistics.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card feature-box">
+                <div class="card-body">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="card-title">Connect with Friends</h3>
+                    <p class="card-text">Stay motivated by connecting with friends, sharing achievements, and supporting each other.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5 mb-5">
+        <div class="col-md-12 text-center">
+            <h2 class="mb-4">Ready to Start Your Fitness Journey?</h2>
+            <p class="lead mb-4">Join thousands of users who are already tracking their fitness goals!</p>
+            <a asp-controller="Account" asp-action="Register" class="btn btn-primary btn-lg">Sign Up Now</a>
+        </div>
+    </div>
+</div>

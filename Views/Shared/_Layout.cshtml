@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - FitTrack360</title>
+    <link rel="icon" type="image/png" href="~/images/logo.png" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <!-- Dark Mode Toggle Button -->
+    <div class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">
+        <i class="fas fa-moon" id="themeIcon"></i>
+    </div>
+
+    <header>
+        <!-- Modern Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-dark modern-navbar fixed-top">
+            <div class="container-fluid px-4">
+                <!-- Logo & Brand -->
+                <a class="navbar-brand d-flex align-items-center" asp-controller="Home" asp-action="Index">
+                    <img src="~/images/logo.png" alt="FitTrack360" class="navbar-logo me-2" />
+                    <div class="brand-text">
+                        <span class="brand-name">FitTrack</span>
+                        <span class="brand-tag">360</span>
+                    </div>
+                </a>
+                
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <div class="collapse navbar-collapse" id="navbarContent">
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                        @if (User.Identity?.IsAuthenticated ?? false)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Fitness" asp-action="Dashboard">
+                                    <i class="fas fa-chart-line me-1"></i>
+                                    <span>Dashboard</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Fitness" asp-action="LogWorkout">
+                                    <i class="fas fa-plus-circle me-1"></i>
+                                    <span>Log Workout</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Goals" asp-action="Index">
+                                    <i class="fas fa-bullseye me-1"></i>
+                                    <span>Goals</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Social" asp-action="Index">
+                                    <i class="fas fa-users me-1"></i>
+                                    <span>Community</span>
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                    
+                    <ul class="navbar-nav">
+                        @if (User.Identity?.IsAuthenticated ?? false)
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle user-menu" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                                    <div class="user-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <span class="d-none d-md-inline ms-2">@(User.Identity.Name?.Split('@')[0] ?? "User")</span>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end modern-dropdown">
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Fitness" asp-action="WorkoutHistory">
+                                            <i class="fas fa-history me-2"></i> History
+                                        </a>
+                                    </li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li>
+                                        <form asp-controller="Account" asp-action="Logout" method="post">
+                                            <button type="submit" class="dropdown-item text-danger">
+                                                <i class="fas fa-sign-out-alt me-2"></i> Logout
+                                            </button>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Account" asp-action="Login">
+                                    <i class="fas fa-sign-in-alt me-1"></i> Login
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="btn btn-gradient ms-2" asp-controller="Account" asp-action="Register">
+                                    Get Started
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="container-fluid px-4">
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-modern alert-dismissible fade show">
+                    <i class="fas fa-check-circle me-2"></i>
+                    <span>@TempData["Success"]</span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger alert-modern alert-dismissible fade show">
+                    <i class="fas fa-exclamation-circle me-2"></i>
+                    <span>@TempData["Error"]</span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+            <main role="main" class="pb-5">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <!-- Modern Chatbot -->
+    <div class="chatbot-container">
+        <button class="chatbot-toggle modern-chatbot-toggle" id="chatbotToggle">
+            <i class="fas fa-robot"></i>
+            <span class="chatbot-badge">AI</span>
+        </button>
+        
+        <div class="chatbot-window modern-chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header modern-chatbot-header">
+                <div class="d-flex align-items-center">
+                    <div class="chatbot-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="ms-3">
+                        <h6 class="mb-0">FitBot AI</h6>
+                        <small class="text-white-50">Your Fitness Assistant</small>
+                    </div>
+                </div>
+                <button class="chatbot-close" id="chatbotClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="chatbot-message bot">
+                    <div class="message-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        <div class="message-bubble">
+                            👋 Hello! I'm FitBot, your AI fitness assistant. How can I help you achieve your fitness goals today?
+                        </div>
+                        <small class="message-time">Just now</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chatbot-quick-actions">
+                <button class="quick-action-btn modern-quick-btn" data-action="how-to-log">
+                    <i class="fas fa-dumbbell"></i> Log Workout
+                </button>
+                <button class="quick-action-btn modern-quick-btn" data-action="set-goals">
+                    <i class="fas fa-bullseye"></i> Set Goals
+                </button>
+                <button class="quick-action-btn modern-quick-btn" data-action="add-friends">
+                    <i class="fas fa-user-friends"></i> Add Friends
+                </button>
+                <button class="quick-action-btn modern-quick-btn" data-action="view-progress">
+                    <i class="fas fa-chart-bar"></i> My Progress
+                </button>
+            </div>
+            
+            <div class="chatbot-input modern-chatbot-input">
+                <input type="text" id="chatbotInput" placeholder="Ask me anything...">
+                <button id="chatbotSend">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modern Footer -->
+    <footer class="modern-footer">
+        <div class="container-fluid px-4">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center">
+                        <img src="~/images/logo.png" alt="FitTrack360" class="footer-logo me-2" />
+                        <span class="footer-brand">FitTrack360</span>
+                    </div>
+                    <p class="footer-text mt-2 mb-0">Transform your body, transform your life. 💪</p>
+                </div>
+                <div class="col-md-6 text-md-end mt-3 mt-md-0">
+                    <div class="footer-links">
+                        <a asp-controller="Home" asp-action="Privacy">Privacy</a>
+                        <span class="mx-2">•</span>
+                        <a href="#">Terms</a>
+                        <span class="mx-2">•</span>
+                        <a href="#">Support</a>
+                    </div>
+                    <p class="footer-copyright mt-2 mb-0">
+                        &copy; 2025 FitTrack360. All rights reserved.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
